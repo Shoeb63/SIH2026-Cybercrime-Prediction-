@@ -1,0 +1,11 @@
+pandas
+numpy
+scikit-learn
+joblib
+networkx
+shap
+fastapi
+uvicorn
+pydantic
+Faker
+requests

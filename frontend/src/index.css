@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color: investigation console palette ---- */
+  --color-base: #0b0d12;         /* app background — warm near-black, not pure black */
+  --color-panel: #151822;        /* primary panel surface */
+  --color-panel-raised: #1c202c; /* elevated / active panel surface */
+  --color-line: #262b3a;         /* hairline borders / dividers */
+  --color-line-soft: #1c2029;
+
+  --color-ink: #edeef2;          /* primary text */
+  --color-ink-dim: #969cad;      /* secondary text */
+  --color-ink-faint: #5b6178;    /* tertiary / disabled text */
+
+  --color-gold: #d9a441;         /* Golden Hour accent — the one bold color */
+  --color-gold-dim: #8a6a2e;
+  --color-risk: #c9483d;         /* mule / urgent flag */
+  --color-risk-bg: #241413;
+  --color-confirm: #4e9e82;      /* positive / high confidence */
+  --color-confirm-bg: #10201b;
+  --color-locate: #5b8dbe;       /* map / coordinate references */
+  --color-locate-bg: #101c26;
+
+  /* ---- Type ---- */
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-base);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet dark-map tuning */
+.leaflet-container {
+  background: var(--color-panel) !important;
+  font-family: var(--font-sans) !important;
+}
+.leaflet-control-attribution {
+  background: rgba(11, 13, 18, 0.75) !important;
+  color: var(--color-ink-faint) !important;
+  font-size: 10px !important;
+}
+.leaflet-control-attribution a { color: var(--color-ink-dim) !important; }
+.leaflet-control-zoom a {
+  background: var(--color-panel-raised) !important;
+  color: var(--color-ink) !important;
+  border-color: var(--color-line) !important;
+}
+
+/* Standard OSM tiles are light-themed — invert + hue-rotate to approximate
+   a dark map that matches the console's palette, without needing a paid/
+   API-key-gated dark tile provider. */
+.leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) saturate(0.6) contrast(0.9);
+}
+
+/* Scrollbar — quiet, not default chrome grey */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-ink-faint); }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
